@@ -15,11 +15,15 @@ python3 -m http.server 8080
 ## Структура
 
 ```
-index.html      — разметка и контент
-styles.css      — дизайн-система, адаптив, анимации
-script.js       — меню, reveal-анимации, счётчики, FAQ, spotlight
-robots.txt      — правила для краулеров
-sitemap.xml     — карта сайта
+index.html        — главная страница
+404.html          — страница ошибки
+styles.css        — дизайн-система, адаптив, анимации
+script.js         — меню, reveal-анимации, счётчики, FAQ, планета, PWA
+sw.js             — офлайн-кэш (service worker)
+site.webmanifest  — манифест приложения
+assets/           — иконки приложения и OG-обложка
+robots.txt        — правила для краулеров
+sitemap.xml       — карта сайта
 ```
 
 ## Что внутри
@@ -27,11 +31,13 @@ sitemap.xml     — карта сайта
 - Тёмная тема, лаймовый акцент, крупная типографика, bento-сетка и большая цифровая планета на canvas в герое — с контурами Земли.
 - Полностью адаптивная вёрстка (проверено на 375 / 753 / 1009 / 1265 px).
 - Доступность: семантические секции, skip-link, focus-visible, ARIA-аккордеон, `inert` для фона при открытом меню, `prefers-reduced-motion`.
-- SEO: title/description, Open Graph, canonical, JSON-LD, robots.txt, sitemap.xml.
+- SEO: title/description, Open Graph и Twitter-карточки с обложкой, canonical, JSON-LD (Organization + FAQPage), robots.txt, sitemap.xml.
+- PWA: манифест, иконки, service worker для офлайн-доступа.
+- 404-страница в общем стиле.
 - Микроинтеракции: sticky-хедер, прогресс скролла, marquee, spotlight-карточки, счётчики, hover-состояния.
 
 ## Кастомизация
 
 - Палитра и шрифты — CSS-переменные в `:root` (`styles.css`).
-- Тексты, продукты и контакты — `index.html`. Ссылки на Telegram/GitHub/Dribbble и домен `digitalfield.studio` сейчас демонстрационные: замените на свои.
-- Для продакшена добавьте `og:image` и при необходимости self-hosted шрифты вместо Google Fonts.
+- Тексты, продукты и контакты — `index.html`. Ссылки на Telegram и домен `digitalfield.studio` сейчас демонстрационные: замените на свои.
+- Для продакшена при желании переведите шрифты на self-hosted вместо Google Fonts.

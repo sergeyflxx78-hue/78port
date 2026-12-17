@@ -11,7 +11,16 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  root.classList.add("js");
+  /* ---------- Service worker ---------- */
+  const canRegisterSW =
+    "serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+
+  if (canRegisterSW) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
 
   /* ---------- Header state ---------- */
   const header = doc.getElementById("siteHeader");
@@ -102,6 +111,7 @@
   if (reduceMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("is-visible"));
   } else {
+    root.classList.add("js");
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -145,6 +155,7 @@
       return;
     }
 
+    el.textContent = formatNumber(0, decimals) + suffix;
     let start = null;
     const step = (timestamp) => {
       if (start === null) start = timestamp;
