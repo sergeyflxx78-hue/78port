@@ -435,52 +435,27 @@ main,
   pointer-events: none;
 }
 
-/* ---------- Logos / marquee ---------- */
-.logos {
-  padding: 26px 0 30px;
-}
-.logos-label {
-  margin-bottom: 22px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-}
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  padding: 10px 0;
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 34s linear infinite;
-}
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-group {
+/* ---------- Clients line ---------- */
+.clients-line { padding: 8px 0 12px; }
+.clients-line-text {
   display: flex;
   align-items: center;
-  gap: 44px;
-  padding-right: 44px;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted-2);
 }
-.marquee-group span {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: rgba(255, 255, 255, 0.5);
-  white-space: nowrap;
-  transition: color 0.3s var(--ease);
-}
-.marquee-group span:hover { color: var(--text); }
-.marquee-group i {
-  font-style: normal;
-  font-size: 10px;
-  color: var(--accent);
-  opacity: 0.55;
+.clients-line-text::before,
+.clients-line-text::after {
+  content: "";
+  width: clamp(14px, 5vw, 64px);
+  height: 1px;
+  flex: none;
+  background: var(--line);
 }
 
 /* ---------- Sections ---------- */
@@ -1318,9 +1293,6 @@ main,
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px); }
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
 }
 @keyframes orbSpin {
   to { transform: rotate(360deg); }
