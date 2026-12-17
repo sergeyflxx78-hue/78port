@@ -333,13 +333,20 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      // atmosphere
-      const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 1.7);
+      // atmosphere (elliptical so it fades out before the canvas edges)
+      const glowR = R * 1.7;
+      const glowScaleX = Math.min(1, width / 2 / glowR);
+      const glowScaleY = Math.min(1, height / 2 / glowR);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(glowScaleX, glowScaleY);
+      const glow = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, glowR);
       glow.addColorStop(0, "rgba(88,215,255,0.10)");
       glow.addColorStop(0.45, "rgba(139,123,255,0.06)");
       glow.addColorStop(1, "rgba(8,8,10,0)");
       ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(-2000, -2000, 4000, 4000);
+      ctx.restore();
 
       // orbits behind the planet
       const orbit = (rx, ry, angle, color, dash) => {
