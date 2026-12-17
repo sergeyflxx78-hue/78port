@@ -281,7 +281,7 @@
       const Y = y * cosT - Z1 * sinT;
       const Z = y * sinT + Z1 * cosT;
       const p = 1 / (1 - Z * 0.22);
-      return { x: cx + X * R * p, y: cy + Y * R * p, z: Z };
+      return { x: cx - X * R * p, y: cy - Y * R * p, z: Z };
     };
 
     const landVec = (lon, lat) => {
@@ -314,7 +314,7 @@
     const draw = (time) => {
       if (!width || !height) return;
 
-      const rot = 1.4 - time * 0.00011;
+      const rot = 1.4 + time * 0.00011;
       const tilt = 0.26;
       const cx = width / 2;
       const cy = height / 2;
