@@ -5,8 +5,8 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #08080a;
-  --bg-elev: #0d0d11;
+  --bg: #101014;
+  --bg-elev: #16161b;
   --surface: rgba(255, 255, 255, 0.035);
   --surface-2: rgba(255, 255, 255, 0.06);
   --line: rgba(255, 255, 255, 0.09);
@@ -208,7 +208,7 @@ main,
 }
 .site-header.is-scrolled {
   padding: 11px 0;
-  background: rgba(8, 8, 10, 0.72);
+  background: rgba(16, 16, 20, 0.72);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -899,7 +899,7 @@ main,
   width: 30px;
   height: 30px;
   margin-left: -8px;
-  border: 2px solid #0d0d11;
+  border: 2px solid #16161b;
   border-radius: 50%;
   background: var(--c, #1a1a20);
   color: #08080a;
@@ -1092,7 +1092,7 @@ main,
   border-radius: 32px;
   background:
     radial-gradient(80% 120% at 50% 0%, rgba(139, 123, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, #101014, #0a0a0c);
+    linear-gradient(180deg, #17171c, #101014);
   text-align: center;
   overflow: hidden;
 }
@@ -1153,7 +1153,7 @@ main,
 .site-footer {
   padding-top: 58px;
   border-top: 1px solid var(--line);
-  background: #060608;
+  background: #0c0c0f;
 }
 .footer-grid {
   display: grid;
@@ -1319,7 +1319,7 @@ main,
     justify-content: center;
     gap: 22px;
     padding: 100px 24px 40px;
-    background: rgba(8, 8, 10, 0.96);
+    background: rgba(16, 16, 20, 0.96);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     opacity: 0;
