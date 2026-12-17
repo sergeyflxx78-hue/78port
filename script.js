@@ -192,7 +192,7 @@
     const ctx = planetCanvas.getContext("2d");
     const TAU = Math.PI * 2;
     const POINTS = [];
-    const COUNT = 440;
+    const COUNT = 900;
     const golden = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < COUNT; i++) {
@@ -248,7 +248,7 @@
       const tilt = -0.34;
       const cx = width / 2;
       const cy = height / 2;
-      const R = Math.min(height * 0.42, width * 0.2, 140);
+      const R = Math.min(height * 0.42, width * 0.4, 240);
 
       ctx.clearRect(0, 0, width, height);
 
@@ -273,8 +273,8 @@
         ctx.stroke();
         ctx.restore();
       };
-      const orbitA = { rx: R * 1.62, ry: R * 0.42, angle: -0.32 };
-      const orbitB = { rx: R * 1.3, ry: R * 0.3, angle: 0.5 };
+      const orbitA = { rx: Math.min(R * 1.62, width * 0.46), ry: R * 0.42, angle: -0.32 };
+      const orbitB = { rx: Math.min(R * 1.3, width * 0.4), ry: R * 0.3, angle: 0.5 };
       orbit(orbitA.rx, orbitA.ry, orbitA.angle, "rgba(212,255,79,0.16)", [2, 8]);
       orbit(orbitB.rx, orbitB.ry, orbitB.angle, "rgba(139,123,255,0.14)", [1, 9]);
 
@@ -294,8 +294,8 @@
         const y = Math.sin(phi);
         const r = Math.cos(phi);
         const pts = [];
-        for (let i = 0; i <= 72; i++) {
-          const th = (i / 72) * TAU;
+        for (let i = 0; i <= 100; i++) {
+          const th = (i / 100) * TAU;
           pts.push(project(Math.cos(th) * r, y, Math.sin(th) * r, rot, tilt, cx, cy, R));
         }
         drawSegments(pts, deg === 0 ? "212,255,79" : "150,190,215", deg === 0 ? 0.22 : 0.1);
@@ -305,8 +305,8 @@
       for (let m = 0; m < 4; m++) {
         const th = (m / 4) * Math.PI;
         const pts = [];
-        for (let i = 0; i <= 72; i++) {
-          const phi = (i / 72) * TAU;
+        for (let i = 0; i <= 100; i++) {
+          const phi = (i / 100) * TAU;
           pts.push(project(Math.cos(phi) * Math.cos(th), Math.sin(phi), Math.cos(phi) * Math.sin(th), rot, tilt, cx, cy, R));
         }
         drawSegments(pts, "120,180,210", 0.08);
