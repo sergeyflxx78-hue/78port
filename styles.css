@@ -443,7 +443,7 @@ main,
   justify-content: center;
   gap: clamp(10px, 2vw, 18px);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-align: center;
@@ -1388,6 +1388,10 @@ main,
 
 @media (max-width: 620px) {
   .container { width: calc(100% - 36px); }
+
+  .clients-line-text { letter-spacing: 0.12em; }
+  .clients-line-text::before,
+  .clients-line-text::after { display: none; }
 
   .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); }
   .hero-meta li { padding: 0 12px; }
