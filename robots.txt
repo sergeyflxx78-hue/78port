@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://78port.studio/sitemap.xml
+Sitemap: https://78port.ru/sitemap.xml
