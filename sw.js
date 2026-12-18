@@ -1,5 +1,5 @@
-/* Digital Field — offline shell */
-const CACHE = "digital-field-v1";
+/* 78port — offline shell */
+const CACHE = "78port-v1";
 const SHELL = [
   "./",
   "./index.html",

@@ -1,5 +1,5 @@
 /* =========================================================
-   Digital Field — interactions
+   78port — interactions
    Vanilla JS, progressive enhancement, no dependencies.
    ========================================================= */
 (() => {
