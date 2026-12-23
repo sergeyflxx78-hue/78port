@@ -231,18 +231,15 @@ main,
   letter-spacing: -0.05em;
   line-height: 1;
 }
-.logo-mark {
-  display: grid;
+.logo-port {
+  display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  color: var(--accent);
-  transition: transform 0.6s var(--ease);
+  width: 0.88em;
+  height: 0.88em;
+  margin: 0 0.05em;
+  vertical-align: -0.07em;
 }
-.logo-mark svg { width: 100%; height: 100%; }
-.logo:hover .logo-mark { transform: rotate(90deg); }
-.logo-word { word-spacing: 0.08em; }
-.logo-dot { color: var(--accent); }
+.logo-port svg { width: 100%; height: 100%; }
 
 .nav {
   display: flex;
@@ -422,7 +419,7 @@ main,
   position: relative;
   width: 100%;
   max-width: 1200px;
-  height: clamp(340px, 46vw, 560px);
+  height: clamp(408px, 55.2vw, 672px);
   margin-inline: auto;
 }
 
@@ -701,9 +698,10 @@ main,
   flex: none;
   border: 1px solid var(--line);
   border-radius: 50%;
-  color: var(--accent);
+  color: var(--text);
   font-size: 20px;
 }
+.cases-mark svg { width: 22px; height: 22px; }
 .cases-empty > div { flex: 1; }
 .cases-empty h3 {
   margin-top: 7px;
@@ -1414,7 +1412,7 @@ main,
   .bento-a, .bento-b, .bento-c, .bento-d, .bento-e { grid-column: span 1; }
   .team-grid { grid-template-columns: 1fr; gap: 20px; }
 
-  .planet-stage { height: clamp(240px, 62vw, 340px); }
+  .planet-stage { height: clamp(288px, 74.4vw, 408px); }
 
   .faq-q { font-size: 15px; padding: 19px 2px; }
   .faq-a p { padding: 0 16px 20px 2px; }
@@ -1450,4 +1448,121 @@ main,
     transform: none;
     filter: none;
   }
+}
+
+/* =========================================================
+   Light theme experiment
+   ========================================================= */
+.theme-light {
+  color-scheme: light;
+  scrollbar-color: #c9c7bf var(--bg);
+  --bg: #f3f2ed;
+  --bg-elev: #fbfaf7;
+  --surface: rgba(20, 20, 15, 0.035);
+  --surface-2: rgba(20, 20, 15, 0.06);
+  --line: rgba(20, 20, 15, 0.10);
+  --line-strong: rgba(20, 20, 15, 0.19);
+  --text: #14140f;
+  --muted: #5c5c55;
+  --muted-2: #686860;
+  --accent: #c2410c;
+  --accent-soft: rgba(194, 65, 12, 0.12);
+  --accent-ink: #fff8f2;
+  --violet: #5b4bd6;
+  --cyan: #0e7490;
+}
+
+.theme-light body::before {
+  background:
+    radial-gradient(60% 45% at 50% -8%, rgba(255, 122, 47, 0.12), transparent 70%),
+    radial-gradient(35% 30% at 88% 2%, rgba(91, 75, 214, 0.07), transparent 70%);
+}
+
+.theme-light .site-header.is-scrolled {
+  background: rgba(243, 242, 237, 0.78);
+}
+
+.theme-light .hero-glow {
+  background:
+    radial-gradient(42% 42% at 42% 40%, rgba(255, 122, 47, 0.14), transparent 70%),
+    radial-gradient(36% 38% at 62% 46%, rgba(91, 75, 214, 0.09), transparent 70%),
+    radial-gradient(30% 30% at 50% 62%, rgba(255, 177, 92, 0.10), transparent 70%);
+}
+
+.theme-light .hero-eyebrow { background: rgba(20, 20, 15, 0.025); }
+.theme-light .burger { background: rgba(20, 20, 15, 0.03); }
+
+.theme-light .btn-primary:hover {
+  background: #a8380a;
+  box-shadow: 0 12px 36px -12px rgba(194, 65, 12, 0.5);
+}
+.theme-light .btn-ghost { background: rgba(20, 20, 15, 0.018); }
+.theme-light .btn-ghost:hover {
+  border-color: rgba(20, 20, 15, 0.32);
+  background: rgba(20, 20, 15, 0.055);
+}
+
+.theme-light .product-card,
+.theme-light .bento-card {
+  background: linear-gradient(180deg, rgba(20, 20, 15, 0.032), rgba(20, 20, 15, 0.01));
+}
+.theme-light .product-card:hover,
+.theme-light .bento-card:hover { border-color: rgba(20, 20, 15, 0.2); }
+.theme-light .product-icon { background: rgba(20, 20, 15, 0.025); }
+.theme-light .spot::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 47, 0.12), transparent 62%);
+}
+
+.theme-light .mini-ui,
+.theme-light .mini-code,
+.theme-light .mini-chart,
+.theme-light .mini-orb { background: rgba(20, 20, 15, 0.04); }
+.theme-light .mini-line { background: rgba(20, 20, 15, 0.14); }
+.theme-light .mini-chart i { background: linear-gradient(180deg, var(--accent), rgba(194, 65, 12, 0.16)); }
+.theme-light .mini-orb i { border-color: rgba(20, 20, 15, 0.08); }
+.theme-light .mini-orb i::after { border-color: rgba(20, 20, 15, 0.06); }
+.theme-light .mini-code { color: #3c3a33; }
+
+.theme-light .browser-mock { background: #fbfaf6; }
+.theme-light .browser-bar i { background: rgba(20, 20, 15, 0.16); }
+.theme-light .browser-bar span { background: rgba(20, 20, 15, 0.05); }
+.theme-light .browser-side b { background: rgba(20, 20, 15, 0.09); }
+.theme-light .browser-side b:first-child { background: rgba(194, 65, 12, 0.4); }
+.theme-light .browser-row span { background: rgba(20, 20, 15, 0.025); }
+.theme-light .browser-line { background: rgba(20, 20, 15, 0.1); }
+.theme-light .browser-hero {
+  background: linear-gradient(120deg, rgba(255, 122, 47, 0.45), rgba(91, 75, 214, 0.22) 52%, rgba(14, 116, 144, 0.25));
+}
+
+.theme-light .code { background: #f8f6f0; color: #3c3a33; }
+.theme-light .cases-empty { background: linear-gradient(180deg, rgba(20, 20, 15, 0.028), rgba(20, 20, 15, 0)); }
+.theme-light .avatars span { border-color: var(--bg); }
+.theme-light .speed-line span { background: linear-gradient(90deg, rgba(194, 65, 12, 0.15), var(--accent)); }
+.theme-light .uptime-bars i { background: rgba(194, 65, 12, 0.38); }
+.theme-light .uptime-bars i.is-down { background: rgba(200, 60, 50, 0.65); }
+.theme-light .process-row:hover { background: rgba(20, 20, 15, 0.02); }
+
+.theme-light .cta-panel {
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(255, 122, 47, 0.14), transparent 60%),
+    linear-gradient(180deg, #fbfaf6, #f0eee7);
+}
+.theme-light .cta-glow {
+  background:
+    radial-gradient(50% 50% at 40% 50%, rgba(255, 122, 47, 0.18), transparent 70%),
+    radial-gradient(45% 45% at 65% 45%, rgba(91, 75, 214, 0.16), transparent 70%);
+}
+
+.theme-light .site-footer { background: #ecebe5; }
+
+.theme-light .status-dot { animation-name: pulseOrange; }
+
+@keyframes pulseOrange {
+  0% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.4); }
+  70% { box-shadow: 0 0 0 7px rgba(194, 65, 12, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0); }
+}
+
+@media (max-width: 860px) {
+  .theme-light .nav { background: rgba(243, 242, 237, 0.97); }
 }

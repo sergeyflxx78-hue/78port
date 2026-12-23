@@ -271,7 +271,7 @@
       const tilt = 0.26;
       const cx = width / 2;
       const cy = height / 2;
-      const R = Math.min(height * 0.42, width * 0.4, 240);
+      const R = Math.min(height * 0.42, width * 0.4, 288);
 
       ctx.clearRect(0, 0, width, height);
 
@@ -283,9 +283,9 @@
       ctx.translate(cx, cy);
       ctx.scale(glowScaleX, glowScaleY);
       const glow = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, glowR);
-      glow.addColorStop(0, "rgba(88,215,255,0.10)");
-      glow.addColorStop(0.45, "rgba(139,123,255,0.06)");
-      glow.addColorStop(1, "rgba(8,8,10,0)");
+      glow.addColorStop(0, "rgba(255,122,47,0.12)");
+      glow.addColorStop(0.45, "rgba(91,75,214,0.06)");
+      glow.addColorStop(1, "rgba(243,242,237,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(-2000, -2000, 4000, 4000);
       ctx.restore();
@@ -305,16 +305,16 @@
       };
       const orbitA = { rx: Math.min(R * 1.62, width * 0.46), ry: R * 0.42, angle: -0.32 };
       const orbitB = { rx: Math.min(R * 1.3, width * 0.4), ry: R * 0.3, angle: 0.5 };
-      orbit(orbitA.rx, orbitA.ry, orbitA.angle, "rgba(212,255,79,0.16)", [2, 8]);
-      orbit(orbitB.rx, orbitB.ry, orbitB.angle, "rgba(139,123,255,0.14)", [1, 9]);
+      orbit(orbitA.rx, orbitA.ry, orbitA.angle, "rgba(194,65,12,0.20)", [2, 8]);
+      orbit(orbitB.rx, orbitB.ry, orbitB.angle, "rgba(91,75,214,0.16)", [1, 9]);
 
       // planet body
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, TAU);
       const core = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.3, R * 0.05, cx, cy, R * 1.02);
-      core.addColorStop(0, "rgba(30,30,40,0.95)");
-      core.addColorStop(0.6, "rgba(13,13,19,0.94)");
-      core.addColorStop(1, "rgba(8,8,11,0.98)");
+      core.addColorStop(0, "rgba(229,228,225,0.98)");
+      core.addColorStop(0.6, "rgba(214,212,207,0.96)");
+      core.addColorStop(1, "rgba(201,199,194,0.98)");
       ctx.fillStyle = core;
       ctx.fill();
 
@@ -328,7 +328,7 @@
           const th = (i / 100) * TAU;
           pts.push(project(Math.cos(th) * r, y, Math.sin(th) * r, rot, tilt, cx, cy, R));
         }
-        drawSegments(pts, deg === 0 ? "212,255,79" : "150,190,215", deg === 0 ? 0.18 : 0.08);
+        drawSegments(pts, deg === 0 ? "194,65,12" : "90,85,75", deg === 0 ? 0.16 : 0.08);
       });
 
       // meridians
@@ -339,7 +339,7 @@
           const phi = (i / 100) * TAU;
           pts.push(project(Math.cos(phi) * Math.cos(th), Math.sin(phi), Math.cos(phi) * Math.sin(th), rot, tilt, cx, cy, R));
         }
-        drawSegments(pts, "120,180,210", 0.06);
+        drawSegments(pts, "90,85,75", 0.06);
       }
 
       // dotted surface, back to front
@@ -353,14 +353,14 @@
             if (depth > 0.55) {
               ctx.beginPath();
               ctx.arc(p.x, p.y, size * 3.4, 0, TAU);
-              ctx.fillStyle = `rgba(212,255,79,${(0.05 + depth * 0.07).toFixed(3)})`;
+              ctx.fillStyle = `rgba(194,65,12,${(0.05 + depth * 0.07).toFixed(3)})`;
               ctx.fill();
             }
-            ctx.fillStyle = `rgba(212,255,79,${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(194,65,12,${alpha.toFixed(3)})`;
           } else if (p.tone === 1) {
-            ctx.fillStyle = `rgba(88,215,255,${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(14,116,144,${alpha.toFixed(3)})`;
           } else {
-            ctx.fillStyle = `rgba(214,224,234,${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(40,38,32,${alpha.toFixed(3)})`;
           }
           ctx.beginPath();
           ctx.arc(p.x, p.y, size, 0, TAU);
@@ -397,7 +397,7 @@
       };
 
       if (coast[0].length) {
-        ctx.strokeStyle = "rgba(190,235,245,0.07)";
+        ctx.strokeStyle = "rgba(194,65,12,0.06)";
         ctx.lineWidth = 3;
         strokePath(coast[0]);
       }
@@ -408,7 +408,7 @@
         { alpha: 0.14, width: 0.7 },
       ].forEach((style, level) => {
         if (!coast[level].length) return;
-        ctx.strokeStyle = `rgba(230,242,244,${style.alpha})`;
+        ctx.strokeStyle = `rgba(40,38,32,${style.alpha})`;
         ctx.lineWidth = style.width;
         strokePath(coast[level]);
       });
@@ -417,9 +417,9 @@
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, TAU);
       const rim = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-      rim.addColorStop(0, "rgba(88,215,255,0.3)");
-      rim.addColorStop(0.5, "rgba(255,255,255,0.07)");
-      rim.addColorStop(1, "rgba(212,255,79,0.4)");
+      rim.addColorStop(0, "rgba(194,65,12,0.35)");
+      rim.addColorStop(0.5, "rgba(20,20,15,0.08)");
+      rim.addColorStop(1, "rgba(255,122,47,0.45)");
       ctx.strokeStyle = rim;
       ctx.lineWidth = 1;
       ctx.stroke();
@@ -428,7 +428,7 @@
       const scan = time * 0.00035;
       ctx.beginPath();
       ctx.arc(cx, cy, R, scan, scan + 0.55);
-      ctx.strokeStyle = "rgba(212,255,79,0.5)";
+      ctx.strokeStyle = "rgba(255,122,47,0.6)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -451,8 +451,8 @@
         ctx.arc(sx, sy, 1.8, 0, TAU);
         ctx.fill();
       };
-      drawSat(orbitA, 1.2, "rgba(212,255,79,ALPHA)");
-      drawSat(orbitB, 3.8, "rgba(139,123,255,ALPHA)");
+      drawSat(orbitA, 1.2, "rgba(194,65,12,ALPHA)");
+      drawSat(orbitB, 3.8, "rgba(91,75,214,ALPHA)");
     };
 
     const resize = () => {
