@@ -127,64 +127,6 @@
     reveals.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ---------- Counters ---------- */
-  const counters = Array.from(doc.querySelectorAll("[data-count]"));
-  const nfCache = new Map();
-
-  const formatNumber = (value, decimals) => {
-    if (!nfCache.has(decimals)) {
-      nfCache.set(
-        decimals,
-        new Intl.NumberFormat("ru-RU", {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals,
-        })
-      );
-    }
-    return nfCache.get(decimals).format(value);
-  };
-
-  const animateCounter = (el) => {
-    const target = parseFloat(el.dataset.count || "0");
-    const decimals = parseInt(el.dataset.decimals || "0", 10);
-    const suffix = el.dataset.suffix || "";
-    const duration = 1500;
-
-    if (reduceMotion) {
-      el.textContent = formatNumber(target, decimals) + suffix;
-      return;
-    }
-
-    el.textContent = formatNumber(0, decimals) + suffix;
-    let start = null;
-    const step = (timestamp) => {
-      if (start === null) start = timestamp;
-      const t = Math.min((timestamp - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = formatNumber(target * eased, decimals) + suffix;
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = formatNumber(target, decimals) + suffix;
-    };
-    requestAnimationFrame(step);
-  };
-
-  if (!("IntersectionObserver" in window)) {
-    counters.forEach(animateCounter);
-  } else {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            counterObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counters.forEach((el) => counterObserver.observe(el));
-  }
-
   /* ---------- Spotlight hover ---------- */
   if (canHover && !reduceMotion) {
     doc.querySelectorAll(".spot").forEach((card) => {

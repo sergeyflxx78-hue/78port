@@ -1,7 +1,7 @@
 {
   "name": "78port",
   "short_name": "78port",
-  "description": "IT-студия: дизайн, инженерия и рост цифровых продуктов.",
+  "description": "IT-студия: дизайн, разработка, AI и поддержка цифровых продуктов.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
