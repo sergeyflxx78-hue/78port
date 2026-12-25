@@ -203,7 +203,7 @@ main,
   position: static;
   z-index: 300;
   padding: 18px 0;
-  background: #2b1f47;
+  background: #251951;
   color: #f6f4ff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1112,7 +1112,7 @@ main,
   --accent: #ff7530;
   padding-top: 58px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: #2b1f47;
+  background: #251951;
   color: #f6f4ff;
 }
 .site-footer .logo { color: #ffffff; }
@@ -1344,15 +1344,15 @@ main,
 }
 
 .hero {
-  background: #2b1f47;
+  background: #251951;
   color: #f6f4ff;
 }
 
 .metrics-band {
   background:
-    radial-gradient(70% 90% at 50% 50%, rgba(255, 255, 255, 0.14), transparent 70%),
-    radial-gradient(120% 100% at 50% 50%, rgba(138, 116, 255, 0.26), transparent 74%),
-    #2b1f47;
+    radial-gradient(70% 90% at 50% 50%, rgba(255, 255, 255, 0.18), transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, rgba(138, 116, 255, 0.32), transparent 74%),
+    #251951;
   color: #f6f4ff;
 }
 .metrics-band .metrics-grid {
@@ -1366,8 +1366,8 @@ main,
 
 .hero .hero-glow {
   background:
-    radial-gradient(55% 62% at 50% 44%, rgba(255, 255, 255, 0.24), transparent 68%),
-    radial-gradient(72% 68% at 50% 45%, rgba(138, 116, 255, 0.30), transparent 72%);
+    radial-gradient(55% 62% at 50% 44%, rgba(255, 255, 255, 0.30), transparent 68%),
+    radial-gradient(72% 68% at 50% 45%, rgba(138, 116, 255, 0.36), transparent 72%);
 }
 
 .hero .hero-eyebrow {
@@ -1410,9 +1410,9 @@ main,
   --violet: #a99bff;
   --cyan: #58d7ff;
   background:
-    radial-gradient(50% 52% at 50% 40%, rgba(255, 255, 255, 0.14), transparent 68%),
-    radial-gradient(120% 90% at 50% 45%, rgba(138, 116, 255, 0.26), transparent 74%),
-    #2b1f47;
+    radial-gradient(50% 52% at 50% 40%, rgba(255, 255, 255, 0.18), transparent 68%),
+    radial-gradient(120% 90% at 50% 45%, rgba(138, 116, 255, 0.32), transparent 74%),
+    #251951;
   color: #f6f4ff;
 }
 
@@ -1454,7 +1454,7 @@ main,
   color: #e6e3ef;
 }
 
-.dark-stage .avatars span { border-color: #2b1f47; }
+.dark-stage .avatars span { border-color: #251951; }
 .dark-stage .check-list li { color: rgba(255, 255, 255, 0.7); }
 .dark-stage .speed-line span {
   background: linear-gradient(90deg, rgba(255, 117, 48, 0.22), var(--accent));
@@ -1605,7 +1605,7 @@ main,
     justify-content: center;
     gap: 22px;
     padding: 100px 24px 40px;
-    background: #2b1f47;
+    background: #251951;
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     opacity: 0;
