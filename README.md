@@ -34,7 +34,7 @@ sitemap.xml       — карта сайта
 - SEO: title/description, Open Graph и Twitter-карточки с обложкой, canonical, JSON-LD (Organization + FAQPage), robots.txt, sitemap.xml.
 - PWA: манифест, иконки, service worker для офлайн-доступа.
 - 404-страница в общем стиле.
-- Микроинтеракции: sticky-хедер, прогресс скролла, spotlight-карточки, hover-состояния.
+- Микроинтеракции: sticky-хедер, прогресс скролла, spotlight-карточки, счётчики-числа в полосе метрик, плавающие чипы технологий, орбиты в CTA, hover-состояния.
 
 ## Кастомизация
 

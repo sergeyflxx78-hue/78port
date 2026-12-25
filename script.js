@@ -127,6 +127,39 @@
     reveals.forEach((el) => revealObserver.observe(el));
   }
 
+  /* ---------- Count-up stats ---------- */
+  const counters = Array.from(doc.querySelectorAll(".count"));
+
+  if (counters.length) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      counters.forEach((el) => {
+        el.textContent = el.dataset.target || "0";
+      });
+    } else {
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            counterObserver.unobserve(el);
+            const target = parseInt(el.dataset.target, 10) || 0;
+            const duration = 900;
+            const start = performance.now();
+            const tick = (now) => {
+              const t = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = String(Math.round(target * eased));
+              if (t < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach((el) => counterObserver.observe(el));
+    }
+  }
+
   /* ---------- Spotlight hover ---------- */
   if (canHover && !reduceMotion) {
     doc.querySelectorAll(".spot").forEach((card) => {
