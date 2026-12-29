@@ -1,4 +1,4 @@
-Contact: mailto:78port@gmail.com
+Contact: mailto:78port.info@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: ru, en
 Canonical: https://78port.ru/.well-known/security.txt
