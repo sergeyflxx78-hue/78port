@@ -1,5 +1,5 @@
 /* 78port — offline shell */
-const CACHE = "78port-v15";
+const CACHE = "78port-v16";
 const SHELL = [
   "./",
   "./index.html",
