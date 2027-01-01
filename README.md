@@ -21,7 +21,7 @@ styles.css        — дизайн-система, адаптив, анимац�
 script.js         — меню, reveal-анимации, FAQ, планета, PWA
 sw.js             — офлайн-кэш (service worker)
 site.webmanifest  — манифест приложения
-assets/           — иконки приложения и OG-обложка
+assets/           — иконки приложения, OG-обложка и стоковые фото (photos/)
 robots.txt        — правила для краулеров
 sitemap.xml       — карта сайта
 ```
@@ -40,6 +40,7 @@ sitemap.xml       — карта сайта
 
 - Палитра и шрифты — CSS-переменные в `:root` (`styles.css`).
 - Тексты, продукты и контакты — `index.html`. Домен `78port.ru` уже куплен; Telegram: связь с командой — `@port78`, новости студии — `@studio78port` (ссылки в `index.html` и `sameAs` в JSON-LD).
+- Фотографии в блоках — Pexels (free license): «Security Officer in Dark Control Room» (AMORIE SAM) в карточке кибербезопасности и «A Person Writing on Sticky Note» (Pavel Danilyuk) в мокапе «Подхода». Атрибуция по лицензии не требуется, указана добровольно.
 - Для продакшена при желании переведите шрифты на self-hosted вместо Google Fonts.
 
 ## Деплой на хост

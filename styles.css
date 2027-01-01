@@ -529,11 +529,22 @@ main,
   overflow: hidden;
   transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
-.product-card:hover {
-  transform: translateY(-4px);
+/* Селекторы с .js .reveal — чтобы перебить transform:none из reveal-анимации */
+.js .reveal.product-card:hover {
+  transform: translateY(-4px) scale(1.27);
+  transition-delay: 0s;
+  z-index: 6;
   border-color: rgba(255, 117, 48, 0.55);
   box-shadow: 0 28px 54px -22px rgba(27, 16, 64, 0.65);
 }
+/* Широкая карточка на всю сетку: +27% обрежет края экраном, поэтому скромнее */
+.js .reveal.product-card.product-wide:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+/* Точки роста — к центру сетки, чтобы крайние карточки не уезжали за экран */
+.product-grid .product-card:nth-child(odd) { transform-origin: 18% 50%; }
+.product-grid .product-card:nth-child(even) { transform-origin: 82% 50%; }
+.product-grid .product-card.product-wide { transform-origin: 50% 50%; }
 .product-card .mono-tag { color: var(--accent); }
 
 .product-wide {
@@ -572,6 +583,30 @@ main,
   margin-bottom: 2px;
   color: var(--text);
   font-weight: 600;
+}
+.security-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: stretch;
+}
+.security-photo {
+  margin: 0;
+  min-height: 300px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.security-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% center;
+}
+@media (max-width: 860px) {
+  .security-layout { grid-template-columns: 1fr; }
+  .security-photo { height: 230px; min-height: 0; }
 }
 @media (max-width: 620px) {
   .security-offers { grid-template-columns: 1fr; }
@@ -768,10 +803,20 @@ main,
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(20, 20, 15, 0.032), rgba(20, 20, 15, 0.01));
   overflow: hidden;
-  transition: border-color 0.45s var(--ease);
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 .bento-card > :last-child { margin-top: auto; }
-.bento-card:hover { border-color: rgba(20, 20, 15, 0.2); }
+.js .reveal.bento-card:hover {
+  transform: scale(1.27);
+  transition-delay: 0s;
+  z-index: 6;
+  border-color: rgba(255, 117, 48, 0.55);
+  box-shadow: 0 28px 54px -24px rgba(27, 16, 64, 0.6);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .js .reveal.product-card:hover,
+  .js .reveal.bento-card:hover { transform: none; }
+}
 .bento-a { grid-column: span 4; }
 .bento-b { grid-column: span 2; }
 .bento-c { grid-column: span 2; }
@@ -854,6 +899,13 @@ main,
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   height: 122px;
+}
+.browser-photo {
+  display: block;
+  width: 100%;
+  height: 122px;
+  object-fit: cover;
+  object-position: center 38%;
 }
 .browser-side {
   display: flex;
