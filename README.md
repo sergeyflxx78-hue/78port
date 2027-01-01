@@ -40,7 +40,7 @@ sitemap.xml       — карта сайта
 
 - Палитра и шрифты — CSS-переменные в `:root` (`styles.css`).
 - Тексты, продукты и контакты — `index.html`. Домен `78port.ru` уже куплен; Telegram: связь с командой — `@port78`, новости студии — `@studio78port` (ссылки в `index.html` и `sameAs` в JSON-LD).
-- Фотографии в блоках — Pexels (free license): «Person Using Computer» (Tima Miroshnichenko) в карточке кибербезопасности и «A Person Writing on Sticky Note» (Pavel Danilyuk) в мокапе «Подхода». Атрибуция по лицензии не требуется, указана добровольно.
+- Фотографии в блоках — Pexels (free license): «Person Using Computer» (Tima Miroshnichenko) в карточке кибербезопасности, «A Person Writing on Sticky Note» (Pavel Danilyuk) в мокапе «Подхода» и «Futuristic Abstract Technology Background» (Pachon in Motion) — едва видимый фон секции «Направления» под белой вуалью. Атрибуция по лицензии не требуется, указана добровольно.
 - Для продакшена при желании переведите шрифты на self-hosted вместо Google Fonts.
 
 ## Деплой на хост
