@@ -1,0 +1,11 @@
+# Не деплоить на хост и не коммитить в сайт: окрестные проекты и личные инструменты
+proxyshield/
+repo_78port/
+recon.py
+prerecon.py
+pentest_cheatsheet.pdf
+pentest_cheatsheet.xlsx
+
+__pycache__/
+*.pyc
+.DS_Store
