@@ -1600,15 +1600,20 @@ main,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-/* Светлая секция между тёмными «Подходом» и «Процессом»: карточкам нужна читаемая подложка на белом */
+/* Секция светлая, а карточки — тёмные индиго, как везде (плашки направлений, bento) */
 #stack .bento-card {
-  background: linear-gradient(180deg, #fffdf8, #f6f3ea);
-  border-color: var(--line-strong);
-  box-shadow: 0 16px 40px -24px rgba(20, 20, 15, 0.28);
+  --accent: #ff7530;
+  background: var(--dark-bg);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f6f4ff;
+  box-shadow: 0 18px 40px -22px rgba(27, 16, 64, 0.5);
 }
+#stack .bento-card .mono-tag { color: var(--accent); }
+#stack .bento-card > p:not(.mono-tag) { color: rgba(255, 255, 255, 0.74); }
+#stack .check-list li { color: rgba(255, 255, 255, 0.74); }
 #stack .bento-card:hover {
-  border-color: rgba(194, 65, 12, 0.45);
-  box-shadow: 0 28px 54px -24px rgba(20, 20, 15, 0.35);
+  border-color: rgba(255, 117, 48, 0.55);
+  box-shadow: 0 28px 54px -22px rgba(27, 16, 64, 0.65);
 }
 @media (max-width: 860px) {
   .stack-grid { grid-template-columns: 1fr; }
