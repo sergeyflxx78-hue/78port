@@ -531,8 +531,10 @@ main,
 }
 /* Селекторы с .js .reveal — чтобы перебить transform:none из reveal-анимации */
 .js .reveal.product-card:hover {
-  transform: translateY(-4px) scale(1.27);
+  transform: translateY(-6px) scale(1.3);
+  transition-duration: 0.45s;
   transition-delay: 0s;
+  opacity: 1;
   z-index: 6;
   border-color: rgba(255, 117, 48, 0.55);
   box-shadow: 0 28px 54px -22px rgba(27, 16, 64, 0.65);
@@ -807,11 +809,26 @@ main,
 }
 .bento-card > :last-child { margin-top: auto; }
 .js .reveal.bento-card:hover {
-  transform: scale(1.27);
+  transform: translateY(-6px) scale(1.3);
+  transition-duration: 0.45s;
   transition-delay: 0s;
+  opacity: 1;
+  /* Выехавшая плашка — полностью непрозрачная: соседи сквозь неё не просвечивают */
+  background: linear-gradient(180deg, #2b1a5e, #1b1040);
   z-index: 6;
   border-color: rgba(255, 117, 48, 0.55);
-  box-shadow: 0 28px 54px -24px rgba(27, 16, 64, 0.6);
+  box-shadow: 0 28px 54px -24px rgba(27, 16, 64, 0.65);
+}
+/* Точки роста bento — к центру сетки, полноширинная плашка растёт скромно */
+.bento-card.bento-a { transform-origin: 12% 50%; }
+.bento-card.bento-b { transform-origin: 88% 30%; }
+.bento-card.bento-c { transform-origin: 12% 50%; }
+.bento-card.bento-d { transform-origin: 88% 50%; }
+.stack-grid .bento-card:nth-child(odd) { transform-origin: 18% 50%; }
+.stack-grid .bento-card:nth-child(even) { transform-origin: 82% 50%; }
+.js .reveal.bento-card.bento-e:hover {
+  transform: translateY(-6px) scale(1.06);
+  transform-origin: 50% 50%;
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .js .reveal.product-card:hover,
