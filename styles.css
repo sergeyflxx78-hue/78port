@@ -5,7 +5,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f3f2ed;
+  --bg: #ffffff;
   --bg-elev: #fbfaf7;
   --surface: rgba(20, 20, 15, 0.035);
   --surface-2: rgba(20, 20, 15, 0.06);
@@ -52,9 +52,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle, rgba(20, 20, 15, 0.11) 1px, transparent 1.5px) 0 0 / 28px 28px,
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -62,17 +60,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 50% -8%, rgba(255, 122, 47, 0.12), transparent 70%),
-    radial-gradient(35% 30% at 88% 2%, rgba(91, 75, 214, 0.07), transparent 70%);
 }
 
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
