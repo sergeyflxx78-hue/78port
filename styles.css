@@ -519,39 +519,26 @@ main,
   flex-direction: column;
   min-height: 356px;
   padding: 22px;
-  border: 1px solid var(--line-strong);
+  /* Тёмные индиго-плашки — в палитре hero/подхода/процесса */
+  --accent: #ff7530;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, #fffdf8, #f6f3ea);
-  box-shadow: 0 1px 2px rgba(20, 20, 15, 0.05), 0 16px 40px -24px rgba(20, 20, 15, 0.28);
+  background: var(--dark-bg);
+  color: #f6f4ff;
+  box-shadow: 0 18px 40px -22px rgba(27, 16, 64, 0.5);
   overflow: hidden;
   transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 .product-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(194, 65, 12, 0.45);
-  box-shadow: 0 2px 4px rgba(20, 20, 15, 0.06), 0 28px 50px -22px rgba(194, 65, 12, 0.35);
+  border-color: rgba(255, 117, 48, 0.55);
+  box-shadow: 0 28px 54px -22px rgba(27, 16, 64, 0.65);
 }
 .product-card .mono-tag { color: var(--accent); }
 
 .product-wide {
   grid-column: 1 / -1;
   min-height: 0;
-  /* Тёмная индиго-плашка — в палитре hero/подхода/процесса, выделяется среди светлых карточек */
-  --accent: #ff7530;
-  background: var(--dark-bg);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #f6f4ff;
-  box-shadow: 0 24px 50px -24px rgba(27, 16, 64, 0.55);
-}
-.product-wide:hover {
-  border-color: rgba(255, 117, 48, 0.55);
-  box-shadow: 0 28px 56px -22px rgba(27, 16, 64, 0.65);
-}
-.product-card.product-wide h3 { color: #ffffff; }
-.product-card.product-wide p { color: rgba(255, 255, 255, 0.78); }
-.product-wide .product-icon {
-  background: rgba(255, 117, 48, 0.16);
-  border-color: rgba(255, 117, 48, 0.35);
 }
 .product-wide .security-offers li { color: rgba(255, 255, 255, 0.72); }
 .product-wide .security-offers b { color: #ffffff; }
@@ -617,9 +604,9 @@ main,
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(194, 65, 12, 0.25);
+  border: 1px solid rgba(255, 117, 48, 0.35);
   border-radius: 12px;
-  background: var(--accent-soft);
+  background: rgba(255, 117, 48, 0.16);
   color: var(--accent);
 }
 .product-icon svg { width: 22px; height: 22px; }
@@ -629,9 +616,9 @@ main,
 .mini-chart,
 .mini-orb {
   margin-bottom: 20px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(20, 20, 15, 0.07), rgba(20, 20, 15, 0.035));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
 }
 .mini-ui {
   display: flex;
@@ -651,7 +638,7 @@ main,
 .mini-line {
   height: 5px;
   border-radius: 999px;
-  background: rgba(20, 20, 15, 0.14);
+  background: rgba(255, 255, 255, 0.22);
 }
 .w-70 { width: 70%; }
 .w-60 { width: 60%; }
@@ -659,12 +646,12 @@ main,
 .mini-pill {
   margin-left: auto;
   padding: 2px 6px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 7.5px;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .mini-chart {
@@ -684,7 +671,7 @@ main,
   padding: 12px 14px;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: #3c3a33;
+  color: rgba(240, 236, 255, 0.88);
 }
 .mini-code b { font-weight: 400; }
 .mini-code .mini-ok { color: var(--accent); }
@@ -693,7 +680,7 @@ main,
   flex: 1;
   height: var(--h);
   border-radius: 3px 3px 1px 1px;
-  background: linear-gradient(180deg, var(--accent), rgba(194, 65, 12, 0.16));
+  background: linear-gradient(180deg, var(--accent), rgba(255, 117, 48, 0.18));
   opacity: 0.82;
   transition: opacity 0.35s var(--ease);
 }
@@ -719,14 +706,14 @@ main,
   position: absolute;
   width: 74px;
   height: 74px;
-  border: 1px solid rgba(20, 20, 15, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
 }
 .mini-orb i::after {
   content: "";
   position: absolute;
   inset: 12px;
-  border: 1px solid rgba(20, 20, 15, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
 }
 
@@ -736,13 +723,14 @@ main,
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.025em;
+  color: #ffffff;
 }
 .product-card p {
   flex: 1;
   margin-bottom: 18px;
   font-size: 15.5px;
   line-height: 1.6;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .product-more {
