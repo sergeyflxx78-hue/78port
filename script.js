@@ -118,6 +118,10 @@
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
             revealObserver.unobserve(entry.target);
+            // После reveal-анимации убираем stagger-задержку, чтобы hover
+            // плашек плавно и без лага работал в обе стороны.
+            const el = entry.target;
+            setTimeout(() => el.style.removeProperty("--delay"), 1200);
           }
         });
       },
